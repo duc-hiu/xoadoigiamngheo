@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TÀI XỈU CÙNG HIẾU</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,sans-serif;color:white;min-height:100vh;background:radial-gradient(circle at top,#302064,#090d20 65%)}
+header{text-align:center;padding:30px 15px;background:rgba(5,8,25,.95);border-bottom:2px solid #a855f7}
+header h1{font-size:36px;color:#facc15;text-shadow:0 0 15px #facc15}
+header p{color:#c4b5fd;margin-top:10px}
+.container{max-width:850px;margin:auto;padding:25px 15px}
+.balance{background:linear-gradient(120deg,#312e81,#581c87);padding:22px;border-radius:18px;text-align:center;box-shadow:0 0 20px #7c3aed66;margin-bottom:25px}
+.balance p{color:#ddd6fe}.balance h2{color:#facc15;font-size:32px;margin-top:10px}
+.game{background:rgba(15,23,42,.95);padding:30px 20px;border-radius:22px;border:1px solid #7c3aed;box-shadow:0 0 30px #7c3aed44;text-align:center}
+.game h2{color:#c4b5fd;margin-bottom:25px}
+.dice-area{display:flex;justify-content:center;gap:20px;perspective:800px;margin:35px 0}
+.dice{width:90px;height:90px;background:linear-gradient(145deg,#fff,#cbd5e1);border-radius:17px;color:#dc2626;font-size:65px;display:flex;justify-content:center;align-items:center;box-shadow:0 8px 0 #64748b,0 12px 25px #0008,inset 0 3px 8px white;transform-style:preserve-3d}
+.dice.rolling{animation:diceRoll .22s linear infinite}
+@keyframes diceRoll{0%{transform:rotate(0) translateY(0) scale(1)}25%{transform:rotate(90deg) translateY(-18px) scale(1.08)}50%{transform:rotate(180deg) translateY(0) scale(.95)}75%{transform:rotate(270deg) translateY(-15px) scale(1.08)}100%{transform:rotate(360deg) translateY(0) scale(1)}}
+.dice.stop{animation:stopDice .35s ease-out}
+@keyframes stopDice{0%{transform:rotate(180deg) scale(1.2)}60%{transform:rotate(-12deg) scale(.9)}100%{transform:rotate(0) scale(1)}}
+.total{font-size:24px;margin:20px;color:#facc15}
+.result{font-size:27px;font-weight:bold;min-height:35px;color:#facc15;text-shadow:0 0 15px currentColor;margin:20px 0}
+.bet-area{margin:25px 0}
+input{width:90%;max-width:300px;padding:14px;border-radius:10px;border:2px solid #a855f7;background:#020617;color:white;text-align:center;font-size:20px;outline:none}
+.buttons{display:flex;justify-content:center;gap:20px;margin:25px 0}
+button{cursor:pointer;border:none;padding:15px 35px;font-size:21px;font-weight:bold;border-radius:12px;color:white;transition:.25s}
+button:hover:not(:disabled){transform:translateY(-4px) scale(1.05);filter:brightness(1.2)}
+button:disabled{opacity:.5;cursor:not-allowed}
+.tai{background:linear-gradient(45deg,#dc2626,#f97316);box-shadow:0 0 20px #ef444466}
+.xiu{background:linear-gradient(45deg,#2563eb,#06b6d4);box-shadow:0 0 20px #3b82f666}
+.roll{background:linear-gradient(45deg,#eab308,#f59e0b);color:#111827;min-width:230px;box-shadow:0 0 25px #facc1577}
+.history{background:#111827;border:1px solid #7c3aed;border-radius:17px;margin-top:25px;padding:20px}
+.history h3{color:#facc15;margin-bottom:15px}
+.history-item{display:flex;justify-content:space-between;gap:10px;padding:13px 3px;border-bottom:1px solid #334155;font-size:14px}
+.win{color:#4ade80}.lose{color:#fb7185}
+.bottom-image{margin-top:35px;padding:20px;background:#111827;border:1px solid #7c3aed;border-radius:18px;text-align:center;box-shadow:0 0 25px #7c3aed44}
+.bottom-image img{display:block;width:100%;max-width:750px;height:auto;margin:auto;border-radius:12px}
+.bottom-image h2{margin-top:22px;color:#facc15;font-size:25px;line-height:1.5;text-shadow:0 0 12px #f59e0b;animation:glow 2s infinite alternate}
+@keyframes glow{from{text-shadow:0 0 5px #facc15}to{text-shadow:0 0 20px #facc15,0 0 35px #f97316}}
+footer{text-align:center;padding:25px;color:#94a3b8;margin-top:10px}
+@media(max-width:500px){header h1{font-size:27px}.dice{width:70px;height:70px;font-size:50px}.dice-area{gap:13px}button{padding:14px 23px}.bottom-image h2{font-size:19px}}
+</style>
+</head>
+<body>
+<header><h1>🎲 TÀI XỈU CÙNG HIẾU 🎲</h1><p>xóa đói giảm nghèo</p></header>
+<div class="container">
+  <div class="balance"><p>💰 SỐ DƯ TÀI KHOẢN</p><h2 id="balance">1.000.000 xu</h2></div>
+  <div class="game">
+    <h2>🔥 SÀN TÀI XỈU 🔥</h2>
+    <div class="dice-area"><div class="dice" id="d1">⚀</div><div class="dice" id="d2">⚁</div><div class="dice" id="d3">⚂</div></div>
+    <div class="total">TỔNG ĐIỂM: <span id="total">?</span></div>
+    <div class="result" id="result">CHỌN TÀI HOẶC XỈU</div>
+    <div class="bet-area"><p style="margin-bottom:12px">NHẬP SỐ TIỀN CƯỢC</p><input type="number" id="bet" value="10000" min="1000" step="1000"></div>
+    <div class="buttons"><button class="tai" id="tai" onclick="choose('TÀI')">🔴 TÀI</button><button class="xiu" id="xiu" onclick="choose('XỈU')">🔵 XỈU</button></div>
+    <button class="roll" id="roll" onclick="play()">🎲 LẮC XÚC XẮC</button>
+  </div>
+  <div class="history"><h3>📜 LỊCH SỬ CƯỢC</h3><div id="history">Chưa có lượt chơi nào.</div></div>
+  <div class="bottom-image">
+    <img src="hinh-cuoi-trang.webp" alt="Hình minh họa người thợ đào mỏ">
+    <h2>99% CON BẠC DỪNG LẠI<br>TRƯỚC KHI THẮNG LỚN</h2>
+  </div>
+</div>
+<footer>© 2026 TÀI XỈU CÙNG HIẾU<br><br>GAME GIẢI TRÍ SỬ DỤNG XU ẢO</footer>
+<script>
+let balance=1000000,selected="",rolling=false;
+const faces=["⚀","⚁","⚂","⚃","⚄","⚅"];
+const dice=[document.getElementById("d1"),document.getElementById("d2"),document.getElementById("d3")];
+function money(n){return n.toLocaleString("vi-VN")+" xu"}
+function updateBalance(){document.getElementById("balance").innerText=money(balance)}
+function choose(type){
+  if(rolling)return;
+  selected=type;
+  const result=document.getElementById("result");
+  result.innerText="BẠN ĐÃ CHỌN "+type;
+  result.style.color=type==="TÀI"?"#fb7185":"#38bdf8";
+}
+function play(){
+  if(rolling)return;
+  if(!selected){alert("Hãy chọn TÀI hoặc XỈU!");return}
+  const bet=Number(document.getElementById("bet").value);
+  if(!Number.isSafeInteger(bet)||bet<1000){alert("Tiền cược tối thiểu là 1.000 xu!");return}
+  if(bet>balance){alert("Bạn không đủ xu!");return}
+  rolling=true;
+  ["roll","tai","xiu"].forEach(id=>document.getElementById(id).disabled=true);
+  document.getElementById("result").innerText="🎲 XÚC XẮC ĐANG LẮC...";
+  document.getElementById("total").innerText="?";
+  dice.forEach(d=>{d.classList.remove("stop");d.classList.add("rolling")});
+  const values=[1,2,3].map(()=>Math.floor(Math.random()*6)+1);
+  dice.forEach((d,index)=>{
+    setTimeout(()=>{d.classList.remove("rolling");d.classList.add("stop");d.innerText=faces[values[index]-1]},1400+index*550);
+  });
+  setTimeout(()=>{
+    const total=values.reduce((sum,v)=>sum+v,0);
+    const outcome=total>=11?"TÀI":"XỈU";
+    const win=outcome===selected;
+    balance+=win?bet:-bet;
+    updateBalance();
+    document.getElementById("total").innerText=total;
+    const result=document.getElementById("result");
+    result.innerText=outcome+" - "+(win?"HÊN THÔI CU":"NGU VL!");
+    result.style.color=win?"#4ade80":"#fb7185";
+    addHistory(values,total,selected,bet,win);
+    selected="";rolling=false;
+    ["roll","tai","xiu"].forEach(id=>document.getElementById(id).disabled=false);
+  },3200);
+}
+function addHistory(values,total,choice,bet,win){
+  const history=document.getElementById("history");
+  if(history.innerText==="Chưa có lượt chơi nào.")history.innerHTML="";
+  const item=document.createElement("div");item.className="history-item";
+  const left=document.createElement("span");
+  left.innerText="🎲 "+values.join("-")+" | "+total+" điểm | "+choice;
+  const right=document.createElement("span");right.className=win?"win":"lose";
+  right.innerText=(win?"+":"-")+money(bet);
+  item.append(left,right);history.prepend(item);
+}
+updateBalance();
+</script>
+</body>
+</html>
