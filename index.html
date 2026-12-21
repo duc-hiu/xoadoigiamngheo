@@ -127,7 +127,7 @@ footer{text-align:center;padding:25px;color:#94a3b8;margin-top:10px}
 <body>
 <header><h1>🎲 TÀI XỈU CÙNG HIẾU 🎲</h1><p>CASINO MINI - THỬ THÁCH VẬN MAY</p></header>
 <div class="container">
-  <div class="balance"><p>💰 SỐ DƯ TÀI KHOẢN</p><h2 id="balance">1.000.000 xu</h2></div>
+  <div class="balance"><p>💰 SỐ DƯ TÀI KHOẢN</p><h2 id="balance">1.000.000 VNĐ</h2></div>
   <div class="game">
     <h2>🔥 SÀN TÀI XỈU 🔥</h2>
     <div class="dice-area covered" id="diceArea"><div class="dice" id="d1">⚀</div><div class="dice" id="d2">⚁</div><div class="dice" id="d3">⚂</div>
@@ -153,7 +153,7 @@ footer{text-align:center;padding:25px;color:#94a3b8;margin-top:10px}
     <h2>99% CON BẠC DỪNG LẠI<br>TRƯỚC KHI THẮNG LỚN</h2>
   </div>
 </div>
-<footer>© 2026 TÀI XỈU CÙNG HIẾU<br><br>GAME GIẢI TRÍ SỬ DỤNG XU ẢO</footer>
+<footer>© 2026 TÀI XỈU CÙNG HIẾU<br><br>GAME GIẢI TRÍ SỬ DỤNG TIỀN ẢO</footer>
 <script>
 let balance=1000000,selected="",rolling=false,waitingReveal=false;
 const outcomes=[];
@@ -161,7 +161,7 @@ const faces=["⚀","⚁","⚂","⚃","⚄","⚅"];
 const dice=[document.getElementById("d1"),document.getElementById("d2"),document.getElementById("d3")];
 const bowl=document.getElementById("bowl"),diceArea=document.getElementById("diceArea");
 let pending=null,dragStartX=0,bowlStartX=0,bowlOffset=0,dragging=false;
-function money(n){return n.toLocaleString("vi-VN")+" xu"}
+function money(n){return n.toLocaleString("vi-VN")+" VNĐ"}
 function updateBalance(){document.getElementById("balance").innerText=money(balance)}
 function choose(type){
   if(rolling||waitingReveal)return;
@@ -180,8 +180,8 @@ function play(){
   if(rolling||waitingReveal)return;
   if(!selected){alert("Hãy chọn TÀI hoặc XỈU!");return}
   const bet=Number(document.getElementById("bet").value);
-  if(!Number.isSafeInteger(bet)||bet<1000){alert("Tiền cược tối thiểu là 1.000 xu!");return}
-  if(bet>balance){alert("Bạn không đủ xu!");return}
+  if(!Number.isSafeInteger(bet)||bet<1000){alert("Tiền cược tối thiểu là 1.000 VNĐ!");return}
+  if(bet>balance){alert("Bạn không đủ tiền!");return}
   rolling=true;resetBowl();
   ["roll","tai","xiu"].forEach(id=>document.getElementById(id).disabled=true);
   document.getElementById("result").innerText="🥣 BÁT ĐANG LẮC...";
@@ -210,7 +210,7 @@ function reveal(){
   balance+=win?bet:-bet;updateBalance();
   document.getElementById("total").innerText=total;
   const result=document.getElementById("result");
-  result.innerText=outcome+" - "+(win?"🎉 BẠN ĐÃ THẮNG!":"😢 BẠN ĐÃ THUA!");
+  result.innerText=outcome+" - "+(win?"HÊN THUA CU!":"NGU VL!");
   result.style.color=win?"#4ade80":"#fb7185";
   addHistory(values,total,choice,bet,win);addOutcome(outcome);
   pending=null;waitingReveal=false;selected="";
